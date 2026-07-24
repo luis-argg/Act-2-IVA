@@ -2,6 +2,7 @@ import { calculateSubtotal, calculateIVA, calculateTotal } from "./services/basi
 import promptSync from "prompt-sync";
 
 const prompt = promptSync();
+const IVA_RATE = 0.12;
 
 function getPrices(): number[] {
   const prices: number[] = [];
@@ -42,8 +43,7 @@ while (running) {
 
     case 2: {
       const subtotal = parseFloat(prompt("Ingresa el subtotal: Q "));
-      const taxRate = parseFloat(prompt("Ingresa la tasa de IVA: "));
-      const iva = calculateIVA(subtotal, taxRate);
+      const iva = calculateIVA(subtotal, IVA_RATE);
 
       console.log("\n----- RESULTADO -----");
       console.log("IVA: Q " + iva.toFixed(2));
@@ -52,13 +52,12 @@ while (running) {
 
     case 3: {
       const subtotal = parseFloat(prompt("Ingresa el subtotal: Q "));
-      const taxRate = parseFloat(prompt("Ingresa la tasa de IVA"));
-      const iva = calculateIVA(subtotal, taxRate);
+      const iva = calculateIVA(subtotal, IVA_RATE);
       const total = calculateTotal(subtotal, iva);
 
       console.log("\n----- RESULTADO -----");
       console.log("Subtotal: Q " + subtotal.toFixed(2));
-      console.log("IVA (" + (taxRate * 100) + "%): Q" + iva.toFixed(2));
+      console.log("IVA (" + (IVA_RATE * 100) + "%): Q " + iva.toFixed(2));
       console.log("Total: Q " + total.toFixed(2));
       break;
     }
